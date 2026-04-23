@@ -25,14 +25,13 @@ export const KybSubmitSchema = z
     registrationNo: z
       .string()
       .min(1, "Registration number is required")
-      .max(100, "Registration number is too long")
       .trim()
       .regex(
-        /^[A-Z0-9][A-Z0-9\-\/]{1,98}[A-Z0-9]$/i,
-        "Registration number must contain only letters, numbers, hyphens, or slashes (e.g. 12345678, AB-123456)",
+        /^\d{8}$/,
+        "Registration number must be exactly 8 digits",
       )
       .describe(
-        "Official registration number issued by the government authority that incorporated the business (e.g. Companies House number, EIN, CRN). Letters, digits, hyphens, and slashes only. Max 100 characters.",
+        "Official registration number issued by the government authority that incorporated the business. Exactly 8 numeric digits.",
       ),
   })
   .describe(
